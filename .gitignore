@@ -583,3 +583,12 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,linux,macos,visualstudiocode,intellij+all,webstorm+all,node,rust,web
+
+# Local tooling and reproducible workspace lockfile
+.serena/
+.code-review-graph/
+!Cargo.lock
+
+# Trunk temporary build state
+docs/.stage/
+docs/.trunk-lock

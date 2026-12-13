@@ -14,10 +14,7 @@ fn switch(route: &HeroIconsRoute) -> Html {
 pub fn route() -> Html {
     html! {
         <div>
-            <div>
-            {"Icons will come here"}
-
-            </div>
+            <header class="page-heading"><h1>{"Heroicons"}</h1><p>{"Experimental SVG wrappers. Choose an icon family to explore."}</p><a class="btn btn-sm btn-ghost" href="#/heroicons/outlined">{"Outlined"}</a><a class="btn btn-sm btn-ghost" href="#/heroicons/solid">{"Solid"}</a></header>
             <div>
                  <Switch<HeroIconsRoute> render={|route: HeroIconsRoute| switch(&route)} />
             </div>

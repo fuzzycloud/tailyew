@@ -1,27 +1,24 @@
 {
   "name": "tailyew",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Typed DaisyUI components for Yew, with interactive documentation.",
   "scripts": {
-    "dev:demo": "concurrently npm:dev:demo:*",
-    "dev:demo:css": "cd demo && tailwindcss -i styles/tailwind.css -o styles/output.css --watch",
+    "dev:demo": "npm run build:demo:css && concurrently -k npm:dev:demo:*",
+    "dev:demo:css": "tailwindcss -i demo/styles/tailwind.css -o demo/styles/output.css --watch",
     "dev:demo:wasm": "cd demo && trunk serve --public-url=/ --port=8000",
-    "build:demo": "npm run build:demo:css && npm run build:demo:wasm && node extract-selectors.js",
-    "build:demo:css": "cd demo && tailwindcss -i styles/tailwind.css -o styles/output.css  --minify",
+    "build:demo": "npm run build:demo:css && npm run build:demo:wasm && node scripts/finalize-docs.mjs",
+    "build:demo:css": "tailwindcss -i demo/styles/tailwind.css -o demo/styles/output.css --minify",
     "build:demo:wasm": "cd demo && trunk build --release",
     "prepare": "husky"
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "@tailwindcss/typography": "^0.5.14",
-    "daisyui": "^4.12.10",
-    "list-selectors": "^2.0.1",
-    "tailwindcss": "^3.4.10"
-  },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "husky": "^9.1.4"
-  }
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "concurrently": "^10.1.0",
+    "husky": "^9.1.7"
+  },
+  "private": true
 }

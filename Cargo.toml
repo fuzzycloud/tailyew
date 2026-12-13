@@ -2,6 +2,11 @@
 members = ["demo", "daisyui", "hero_icons", "demo_components"] 
 resolver = "2"
 
+[workspace.dependencies]
+yew = { version = "0.23", features = ["csr"] }
+yew-router = "0.20"
+web-sys = { version = "0.3", features = ["HtmlInputElement"] }
+
 
 [profile.release]
 # less code to include into binary

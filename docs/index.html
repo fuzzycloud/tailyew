@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="utf-8" />
-    <title>Demo TailYew</title>
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/styles/dark.min.css">
-    <script type="module">
-        import hljs from 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js';
-        //  and it's easy to individually load additional languages
-        import html from 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/languages/xml.min.js';
-        hljs.registerLanguage('xml', html);
-        hljs.highlightAll();
-    </script> -->
-    
-<script type="module" nonce="0uxy3iVBUiA+hkYk3ejqpA==">
-import init, * as bindings from './demo-6793c76cb18ada6.js';
-const wasm = await init('./demo-6793c76cb18ada6_bg.wasm');
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TailYew: typed DaisyUI components for Rust and Yew. Interactive examples, installation guide, and API reference." />
+  <meta name="theme-color" content="#18634b" />
+  <title>TailYew — DaisyUI for Yew</title>
+
+<script type="module">
+import init, * as bindings from './demo-d7f7bf782c1797a0.js';
+
+const wasm = await init({ module_or_path: './demo-fd2fd1c118645f25_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -23,8 +19,7 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-    <link rel="stylesheet" href="./output-cd7bfdecc3376c27.css" integrity="sha384&#x2D;DBuxRjy&#x2B;iTtRQnoyFCBFmpCp4S523tF4VlmFRY&#x2B;Sr7joZttNOLFMbFP647i5HTKX"/>
-
-<link rel="modulepreload" href="./demo-6793c76cb18ada6.js" crossorigin=anonymous integrity="sha384-VeRRkbRJMypE+27liaQgmIzJg9HR13c6LzjoWzo8DUPmhl8+WzeiF+SYgqLnFhwb">
-<link rel="preload" href="./demo-6793c76cb18ada6_bg.wasm" crossorigin=anonymous integrity="sha384-iARslrFPChG7BfJVjJ32RbsELOVDiP0mpVnOr9+8vTsh+pTqkgXrGik8dJ9+7uap" as="fetch" type="application/wasm"></head>
+  <link rel="stylesheet" href="./output-d9d02d94f4d73fb5.css" integrity="sha384-Y7WYV6TOtVUh1Fri3snZ6eqVN4c9DUdXKuLJYFk8Ad50R2Q1HYDJ56JJobRExcr9"/>
+<link rel="modulepreload" href="./demo-d7f7bf782c1797a0.js" crossorigin="anonymous" integrity="sha384-re2FjTYrkHwh3qJrDVibUEYOk73k4JIsOW8/jsuHIH23FxjYX9KkNJBVC075abiq"><link rel="preload" href="./demo-fd2fd1c118645f25_bg.wasm" crossorigin="anonymous" integrity="sha384-REEj6mu0x8lPYzm6bpyXdI7cWQQoATJ3TgMWSK6dyQrjQ3Ec+9Z1vIfG2ibFIN5K" as="fetch" type="application/wasm"></head>
+<body><noscript>Enable JavaScript to explore the interactive TailYew documentation.</noscript></body>
 </html>

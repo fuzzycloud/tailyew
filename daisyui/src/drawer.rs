@@ -15,7 +15,7 @@ pub fn drawer(props: &DrawerProps) -> Html {
     html! {
         <div class={classes!(
             "drawer",
-            props.is_mobile.then(|| "drawer-mobile"),
+            props.is_mobile.then_some("drawer-mobile"),
             props.class.clone(),
 
         )}>

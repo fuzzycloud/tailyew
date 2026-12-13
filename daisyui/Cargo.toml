@@ -6,5 +6,9 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-yew = { git = "https://github.com/yewstack/yew/", features = ["csr"] }
+yew.workspace = true
 
+
+[dev-dependencies]
+yew = { workspace = true, features = ["ssr"] }
+tokio = { version = "1", features = ["macros", "rt"] }

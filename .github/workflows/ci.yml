@@ -1,0 +1,31 @@
+name: Validate workspace
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo check --workspace --target wasm32-unknown-unknown --locked
+      - run: cargo install trunk --version 0.22.2 --locked
+      - run: npm ci
+      - run: npm run build:demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: docs/

@@ -25,33 +25,12 @@ pub mod textarea;
 pub mod toggle;
 pub mod tooltip;
 
+/// Namespaced demos avoid ambiguous re-exports of each module's `Demo` type.
 pub mod prelude {
-    // pub use crate::hero_icons::outlined::*;
-    // pub use crate::hero_icons::solid::*;
-    pub use crate::daisyui::alert::*;
-    pub use crate::daisyui::avatar::*;
-    pub use crate::daisyui::badge::*;
-    pub use crate::daisyui::button::*;
-    pub use crate::daisyui::card::*;
-    pub use crate::daisyui::carousel::*;
-    pub use crate::daisyui::collapse::*;
-    pub use crate::daisyui::display_helper::*;
-    pub use crate::daisyui::divider::*;
-    pub use crate::daisyui::drawer::*;
-    pub use crate::daisyui::dropdown::*;
-    pub use crate::daisyui::home::*;
-    pub use crate::daisyui::indicator::*;
-    pub use crate::daisyui::link::*;
-    pub use crate::daisyui::menu::*;
-    pub use crate::daisyui::modal::*;
-    pub use crate::daisyui::nav::*;
-    pub use crate::daisyui::radio::*;
-    pub use crate::daisyui::select::*;
-    pub use crate::daisyui::step::*;
-    pub use crate::daisyui::tab::*;
-    pub use crate::daisyui::table::*;
-    pub use crate::daisyui::text_input::*;
-    pub use crate::daisyui::textarea::*;
-    pub use crate::daisyui::toggle::*;
-    pub use crate::daisyui::tooltip::*;
+    pub use super::display_helper::*;
+    pub use super::{
+        alert, avatar, badge, button, card, carousel, collapse, divider, drawer, dropdown, home,
+        indicator, link, menu, modal, nav, radio, select, step, tab, table, text_input, textarea,
+        toggle, tooltip,
+    };
 }

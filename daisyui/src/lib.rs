@@ -1,3 +1,9 @@
+//! Typed DaisyUI 5 wrappers for Yew 0.23.
+//!
+//! Button, Badge, Alert, Card, and TextInput have supported typed APIs.
+//! Other modules are legacy wrappers; see the project README for their status.
+//! Consumers must generate DaisyUI CSS and scan this crate's source files.
+
 pub mod alert;
 pub mod avatar;
 pub mod badge;
@@ -20,6 +26,7 @@ pub mod tab;
 pub mod table;
 pub mod text_input;
 pub mod textarea;
+pub mod theme;
 pub mod toggle;
 pub mod tooltip;
 
@@ -46,6 +53,9 @@ pub mod prelude {
     pub use crate::table::*;
     pub use crate::text_input::*;
     pub use crate::textarea::*;
+    pub use crate::theme::*;
     pub use crate::toggle::*;
     pub use crate::tooltip::*;
 }
+
+pub use theme::{Color, Size};

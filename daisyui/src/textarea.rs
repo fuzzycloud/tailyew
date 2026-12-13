@@ -9,7 +9,6 @@ pub struct TextareaProps {
 #[function_component(Textarea)]
 pub fn textarea(props: &TextareaProps) -> Html {
     html! {
-        <textarea class={classes!("textarea",props.class.clone())}>
-        </textarea>
+        <textarea class={classes!("textarea",props.class.clone())} />
     }
 }

@@ -1,7 +1,5 @@
 #!/bin/sh
-
-cargo fmt --check
-cargo test
+set -e
+cargo fmt --all --check
+cargo test --workspace
 npm run build:demo
-git add -A
-git add .
