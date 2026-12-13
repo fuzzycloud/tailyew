@@ -1,31 +1,79 @@
-name: Validate workspace
+name: Build, test, and deploy
+
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+# Superseded PR checks can stop; production deployments finish before the next run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
+    name: Validate and build documentation
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
           components: rustfmt, clippy
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all --check
-      - run: cargo test --workspace --locked
-      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo check --workspace --target wasm32-unknown-unknown --locked
-      - run: cargo install trunk --version 0.22.2 --locked
-      - run: npm ci
-      - run: npm run build:demo
-      - uses: actions/upload-artifact@v4
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Run tests
+        run: cargo test --workspace --locked
+      - name: Lint Rust
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Check WebAssembly target
+        run: cargo check --workspace --target wasm32-unknown-unknown --locked
+      - name: Install Trunk
+        run: cargo install trunk --version 0.22.2 --locked
+      - name: Install CSS dependencies
+        run: npm ci
+      - name: Build production documentation
+        run: npm run build:demo
+      - name: Upload tested site
+        uses: actions/upload-pages-artifact@v5
         with:
-          name: documentation
           path: docs/
+
+  deploy:
+    name: Deploy GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Deploy tested site
+        id: deployment
+        uses: actions/deploy-pages@v5

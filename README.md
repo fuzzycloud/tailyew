@@ -150,7 +150,9 @@ Open **http://localhost:8000**. The preview serves the existing build; use `npm 
 
 Rust release optimization and LTO are enabled; the optional Binaryen pass is disabled to avoid a separate optimizer download.
 
-The committed `docs/` output is suitable for GitHub Pages: in the repository's **Settings → Pages**, choose **Deploy from a branch**, branch **main**, folder **/docs**. Relative asset paths and hash routing support project subpaths without server rewrites. The CI workflow validates both Rust targets and uploads a fresh docs artifact; hosting configuration remains a repository setting.
+The [GitHub Actions workflow](.github/workflows/ci.yml) checks formatting, runs tests and Clippy, validates the WebAssembly target, and builds the production docs on pull requests and pushes to `main`. It also supports manual runs from the Actions tab. Pull requests upload a build artifact for inspection. Successful runs on `main` deploy that same tested artifact to [GitHub Pages](https://fuzzycloud.github.io/tailyew/).
+
+In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The workflow uses the `github-pages` environment and GitHub's built-in token; no deployment secret is required. Relative asset paths and hash routing support the `/tailyew/` project path. Generated `docs/` files remain available for local previews, while deployment rebuilds the site from source.
 
 ## Workspace
 
