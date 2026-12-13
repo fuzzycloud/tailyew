@@ -9,6 +9,7 @@
     "build:demo": "npm run build:demo:css && npm run build:demo:wasm && node scripts/finalize-docs.mjs",
     "build:demo:css": "tailwindcss -i demo/styles/tailwind.css -o demo/styles/output.css --minify",
     "build:demo:wasm": "cd demo && trunk build --release",
+    "preview:demo": "miniserve docs --index index.html --interfaces 127.0.0.1 --port 8000",
     "prepare": "husky"
   },
   "author": "",

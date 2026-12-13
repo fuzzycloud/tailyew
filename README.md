@@ -139,17 +139,29 @@ npm run build:demo
 
 The rendering tests verify form-safe defaults, loading/accessibility state, badge semantics, alert roles, card composition, and input attribute forwarding. Browser smoke checks cover navigation and interactive examples.
 
-`npm run build:demo` generates the minified stylesheet and a release WebAssembly site in **`docs/`**. Serve those files over HTTP (opening `index.html` directly will not load WebAssembly correctly):
+`npm run build:demo` generates the minified stylesheet and a release WebAssembly site in **`docs/`**. Preview that build with [miniserve](https://github.com/svenstaro/miniserve), a Rust static file server:
 
 ```sh
-python3 -m http.server 8000 --directory docs
+cargo install miniserve --locked
+npm run preview:demo
 ```
+
+Open **http://localhost:8000**. The preview serves the existing build; use `npm run dev:demo` for development with automatic rebuilds.
 
 Rust release optimization and LTO are enabled; the optional Binaryen pass is disabled to avoid a separate optimizer download.
 
 The committed `docs/` output is suitable for GitHub Pages: in the repository's **Settings → Pages**, choose **Deploy from a branch**, branch **main**, folder **/docs**. Relative asset paths and hash routing support project subpaths without server rewrites. The CI workflow validates both Rust targets and uploads a fresh docs artifact; hosting configuration remains a repository setting.
 
 ## Workspace
+
+The [vibe-architect](https://github.com/kunjee17/vibe-architect) plugin is enabled for this project through `.claude/settings.json`. Claude Code uses that file to register the marketplace and enable its skills. On a fresh checkout, install the project plugin with:
+
+```sh
+claude plugin marketplace add kunjee17/vibe-architect --scope project
+claude plugin install vibe-architect@vibe-architect --scope project
+```
+
+See the upstream prerequisites before using its issue-to-PR workflows; installing the plugin does not scaffold project rules.
 
 | Directory | Purpose |
 | --- | --- |
@@ -158,14 +170,3 @@ The committed `docs/` output is suitable for GitHub Pages: in the repository's *
 | `demo_components/` | Interactive documentation and legacy examples |
 | `demo/` | Router, responsive docs shell, Tailwind source, Trunk configuration |
 | `docs/` | Generated production site; regenerate rather than edit |
-
-## Migration from the original setup
-
-- Replaced moving Yew Git dependencies with stable workspace dependencies, and track `Cargo.lock` for reproducible builds.
-- Migrated DaisyUI 4 / Tailwind 3 to DaisyUI 5 / Tailwind 4. Configuration now lives in CSS; removed the old JavaScript Tailwind configuration and unused selector extraction step.
-- `Button.text` and `TextInput.name` now accept `AttrValue`; string literals continue to work.
-- Badge now renders an inline `span`; CardTitle renders an `h3`. Update selectors if your application relied on the previous `div` tags.
-- `CardBody` and `CardTitle` no longer require empty `class` props. `CardActions` now accepts `class`.
-- Demo prelude exports are namespaced (`button::Demo`, etc.) instead of conflicting `Demo` glob exports.
-- The legacy tooltip URL spelling is corrected to `#/daisyui/tooltip`.
-- The pre-commit hook runs checks without staging unrelated files.

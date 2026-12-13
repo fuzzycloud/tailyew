@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "vibe-architect": {
+      "source": {
+        "source": "github",
+        "repo": "kunjee17/vibe-architect"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "vibe-architect@vibe-architect": true
+  }
+}

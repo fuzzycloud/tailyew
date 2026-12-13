@@ -327,7 +327,8 @@ daisyui = { path = \"../tailyew/daisyui\" }"}</code></pre>
             <h2>{"Build and verify"}</h2><pre><code>{"cargo fmt --all --check
 cargo test --workspace
 cargo check --workspace --target wasm32-unknown-unknown
-npm run build:demo"}</code></pre><p>{"The production site is generated in docs/. Serve it over HTTP. Hash routes work on GitHub Pages without a server fallback."}</p></section>
+npm run build:demo"}</code></pre><p>{"The production site is generated in docs/. Hash routes work on GitHub Pages without a server fallback."}</p>
+            <h2>{"Preview the production build"}</h2><p>{"Use miniserve, a Rust static file server, to preview the built site at http://localhost:8000."}</p><pre><code>{"cargo install miniserve --locked\nnpm run preview:demo"}</code></pre><p>{"The preview serves the existing build. Use npm run dev:demo for development with automatic rebuilds."}</p></section>
         </article>
     }
 }
