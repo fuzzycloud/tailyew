@@ -1,17 +1,22 @@
-use yew::prelude::*;
+//! DaisyUI menu composition. See the live docs for complete examples.
 
-#[derive(Properties, PartialEq)]
-pub struct MenuProps {
-    pub children: Children,
-    #[prop_or_default]
-    pub class: Classes,
-}
+styled_component!(Menu, MenuProps, menu, ul, "menu", MenuVariant {
+    Paged => "menu-paged",
+    ExtraSmall => "menu-xs",
+    Small => "menu-sm",
+    Medium => "menu-md",
+    Large => "menu-lg",
+    ExtraLarge => "menu-xl",
+    Vertical => "menu-vertical",
+    Horizontal => "menu-horizontal",
+});
 
-#[function_component(Menu)]
-pub fn menu(props: &MenuProps) -> Html {
-    html! {
-        <ul class={classes!("menu",props.class.clone())}>
-        {for props.children.iter()}
-        </ul>
-    }
-}
+styled_component!(MenuTitle, MenuTitleProps, menu_title, li, "menu-title", MenuTitleVariant {
+    Default => "",
+});
+
+styled_component!(MenuItem, MenuItemProps, menu_item, li, "", MenuItemVariant {
+    Disabled => "menu-disabled",
+});
+
+styled_component!(MenuDropdown, MenuDropdownProps, menu_dropdown, ul, "menu-dropdown", MenuDropdownVariant { Show => "menu-dropdown-show" });

@@ -69,7 +69,10 @@ dependencies = [
 name = "daisyui"
 version = "0.1.0"
 dependencies = [
+ "gloo-events",
+ "js-sys",
  "tokio",
+ "web-sys",
  "yew",
 ]
 
@@ -91,6 +94,7 @@ version = "0.1.0"
 dependencies = [
  "daisyui",
  "hero_icons",
+ "tokio",
  "web-sys",
  "yew",
 ]

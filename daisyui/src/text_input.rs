@@ -21,7 +21,7 @@ impl TextInputTypes {
 
 /// Supports both controlled (`value`) and uncontrolled (omit `value`) inputs.
 /// Associate a visible label via `id`; use `describedby` for help/error text.
-#[derive(Properties, PartialEq)]
+#[derive(Clone, Properties, PartialEq)]
 pub struct TextInputProps {
     #[prop_or(TextInputTypes::Text)]
     pub input_type: TextInputTypes,
@@ -73,6 +73,10 @@ pub struct TextInputProps {
     pub pattern: Option<AttrValue>,
     #[prop_or_default]
     pub node_ref: NodeRef,
+    #[prop_or_default]
+    pub ghost: bool,
+    #[prop_or_default]
+    pub validator: bool,
 }
 #[function_component(TextInput)]
 pub fn text_input(props: &TextInputProps) -> Html {
@@ -86,6 +90,6 @@ pub fn text_input(props: &TextInputProps) -> Html {
             minlength={props.minlength.map(|v| v.to_string())} maxlength={props.maxlength.map(|v| v.to_string())}
             min={props.min.clone()} max={props.max.clone()} step={props.step.clone()} pattern={props.pattern.clone()}
             oninput={props.oninput.clone()} onchange={props.onchange.clone()} onblur={props.onblur.clone()}
-            class={classes!("input", props.color.map(crate::Color::input), props.size.map(crate::Size::input), props.class.clone())} />
+            class={classes!("input", props.color.map(crate::Color::input), props.size.map(crate::Size::input), props.ghost.then_some("input-ghost"), props.validator.then_some("validator"), props.class.clone())} />
     }
 }

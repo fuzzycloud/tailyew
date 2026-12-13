@@ -4,17 +4,21 @@ Typed [DaisyUI](https://daisyui.com/) components for [Yew](https://yew.rs/), wri
 
 The workspace uses **Yew 0.23**, **DaisyUI 5**, and **Tailwind CSS 4**. The documentation is itself a Yew app, with interactive examples, copyable source, light/dark themes, and prop references.
 
-## Component status
+## Component coverage
 
-| Component | Supported features |
+TailYew covers all **68 component families in the DaisyUI 5.8.3 reference**. Each has a typed wrapper, a compiled live example, behavior notes, and a props table in the searchable catalog.
+
+| Category | Components |
 | --- | --- |
-| `Button` | Semantic colors, five sizes, outline/dash/soft/ghost/link styles, children or dynamic text, click callbacks, loading/disabled/block states, native form attributes and node reference |
-| `Badge` | Eight semantic colors, five sizes, outline/dash/soft/ghost treatments, inline content and accessible label |
-| `Alert` | Four severities, outline/dash/soft treatments, status/alert semantics, parent-controlled dismissal and accessible close button |
-| `Card` | Five sizes, border/dash treatments, side/image layouts, composable body, heading and actions |
-| `TextInput` | Text/email/password/number types, controlled or uncontrolled values, colors/sizes, native events, disabled/read-only/required states, validation constraints, label/help associations and node reference |
+| Actions | Button, Dropdown, FAB, Modal, Swap, Theme controller |
+| Forms | Calendar, Checkbox, Fieldset, File input, Filter, Text input, Label, OTP, Radio, Range, Rating, Select, Textarea, Toggle, Validator |
+| Navigation | Breadcrumbs, Dock, Link, Megamenu, Menu, Navbar, Pagination, Steps, Tabs |
+| Feedback | Alert, Countdown, Loading, Progress, Radial progress, Skeleton, Status, Toast, Tooltip |
+| Data display | Accordion, Avatar, Badge, Card, Carousel, Chat, Collapse, Diff, Hover gallery, Kbd, List, Stat, Table, Text rotate, Timeline |
+| Layout | Aura, Divider, Drawer, Footer, Hero, Hover 3D, Indicator, Join, Mask, Stack |
+| Mockups | Browser, Code, Phone, Window |
 
-**Other wrappers and Heroicons remain experimental.** They compile with the current workspace but have not received a complete DaisyUI 5 API or accessibility review. This update does not claim complete DaisyUI coverage. The crates are not published to crates.io yet.
+Native controls expose browser attributes and events. Managed components provide behavior such as dialog focus handling, drawer state, tab keyboard navigation, and controlled pagination. Composable styling wrappers expose element-specific `variants` enums and leave application behavior to their children. Coverage means a wrapper and a working example for every family, rather than every possible application interaction or CSS combination. Heroicons remain experimental. The crates are not published to crates.io yet.
 
 ## Run the documentation
 
@@ -33,8 +37,12 @@ Documentation routes:
 
 - `#/` — overview
 - `#/getting-started` — setup guide
-- `#/daisyui/button`, `#/daisyui/badge`, `#/daisyui/alert`, `#/daisyui/card`, `#/daisyui/text_input` — live examples and full props tables
+- `#/components` — searchable catalog of all 68 families
+- `#/daisyui/<component>` — live example, compiled source, behavior notes, and props
+- `colophon/` — the static story and people behind TailYew
 - `#/heroicons/outlined`, `#/heroicons/solid` — experimental icon gallery
+
+The previous `text_input`, `nav`, and `step` component URLs resolve to their current catalog entries.
 
 ## Use in another Yew application
 
@@ -113,20 +121,37 @@ The workspace already scans `demo`, `demo_components`, `daisyui`, and `hero_icon
 
 ### Component conventions
 
-- `Color`: `Neutral`, `Primary`, `Secondary`, `Accent`, `Info`, `Success`, `Warning`, `Error` (Badge/TextInput).
-- `Size`: `ExtraSmall`, `Small`, `Medium`, `Large`, `ExtraLarge` (Badge/TextInput/Card).
-- Button retains `ButtonBrandColors` and `ButtonSize` for compatibility. It also has `ButtonStyle`; new code should prefer `style` plus `color` over legacy outline props. `ButtonTag` is a legacy enum, not a rendered tag selector.
-- Defaults leave visual variants to DaisyUI. `class` appends classes; avoid specifying conflicting variants in both typed props and custom classes.
-- Buttons default to `type="button"`. Use `button_type={ButtonType::Submit}` inside a form when submission is intended. `loading` sets `aria-busy`, adds a hidden-from-AT spinner and disables the native button.
-- `Button` children replace its `text` fallback. `text`, input values, and attributes accept dynamic `AttrValue` strings.
-- Alert visibility belongs to the parent: `dismissible=true` exposes the close button and `onclose` callback. Routine messages use `role="status"`; `urgent=true` switches to `role="alert"`.
-- Give every input a visible `<label for="...">` and matching `id`. Connect help/error text with `describedby`. `invalid` sets `aria-invalid`; it does not perform validation itself. Native `required`, `pattern`, length, and numeric constraints apply during native form validation.
-- Provide `value` and update it in `oninput` for controlled inputs; omit `value` for uncontrolled inputs. `node_ref` exposes the native element when needed.
-- CardTitle renders an `h3`; choose the surrounding page headings accordingly. Images belong in a `<figure>` child; provide meaningful `alt` text. `side` and `image_full` select layouts.
+- Native controls use shared `Color` and `Size` enums where supported. Composition primitives use their own typed `variants` vectors, for example `TableVariant::Zebra` and `TableVariant::Small`.
+- `class` adds literal utility classes. Avoid conflicting variants in props and custom classes. Common composition props forward native IDs, accessible labels, roles, styles, references, and click callbacks.
+- Buttons default to `type="button"`. Use `ButtonType::Submit` inside native forms. `loading` disables activation, adds a decorative spinner, and sets `aria-busy`.
+- Inputs, textareas, selects, checkboxes, radios, and toggles support controlled values; omit optional `value` or `checked` to retain native uncontrolled behavior. Give every input a visible label and connect help text with `describedby`.
+- Use `web-sys = { version = "0.3", features = ["HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement"] }` for typed event targets. The compiled examples demonstrate native event handling.
+- Modal uses native `<dialog>` and `showModal`, including focus containment, Escape dismissal, and focus restoration. Set `open=false` in `onclose`. Supply an accessible name and handle `onerror` when opening can fail.
+- Drawer is a nonmodal sidebar. Its trigger, side, and close button share context; closed content is inert. Give each drawer a unique `id`.
+- `TabSet` manages selection, linked panels, arrow keys, Home/End, roving focus, and disabled tabs. Raw `Tabs` and `Tab` are lower-level composition pieces.
+- Pagination, Rating, Filter, and value displays leave application state to the caller. Countdown does not start a timer; Toast does not impose automatic dismissal; Carousel uses native scrolling rather than autoplay.
+- The calendar is a DaisyUI Cally adapter. It requires the optional JavaScript module described below; its Rust `onvalue` callback emits the selected ISO date.
+- Native validation is available through `Validator` or `validator=true` on supported controls. Link `ValidatorHint` through `describedby`. Client validation does not replace server validation.
+- Hover 3D, hover galleries, masks, mockups, and other visual wrappers are composition primitives. Their component pages explain structure and accessibility boundaries. Reduced-motion preferences are respected by the demo stylesheet.
 
-For typed input event targets, add `web-sys = { version = "0.3", features = ["HtmlInputElement"] }` to your Rust dependencies and use `event.target_dyn_into::<web_sys::HtmlInputElement>()` in an `oninput` handler. The input docs include a complete controlled-value example.
+The live props tables are checked against the Rust source in CI. After editing a public prop struct, run `npm run docs:sync-api` and `cargo fmt --all`. The source examples shown in the docs are the actual Rust modules compiled into the demo.
 
-Use the docs site's props tables for every prop, type, and default. Generate Rust API documentation with `cargo doc -p daisyui --no-deps`.
+Generate complete Rust API documentation with `cargo doc -p daisyui --no-deps`.
+
+### Optional calendar adapter
+
+DaisyUI supplies calendar styles; the Cally web component supplies date selection. This workspace bundles **cally 0.10.1 locally**, without a runtime CDN dependency. For another Trunk application:
+
+```sh
+npm install cally@0.10.1
+```
+
+```html
+<!-- Adjust the relative path to your application's HTML file. -->
+<script data-trunk type="module" src="./node_modules/cally/dist/cally.js"></script>
+```
+
+Then use `<Calendar onvalue={your_date_callback} />`. The calendar example is compiled with the demo and includes controlled date selection.
 
 ## Build, test, and publish
 
@@ -134,10 +159,11 @@ Use the docs site's props tables for every prop, type, and default. Generate Rus
 cargo fmt --all --check
 cargo test --workspace
 cargo check --workspace --target wasm32-unknown-unknown
+npm run docs:check-api
 npm run build:demo
 ```
 
-The rendering tests verify form-safe defaults, loading/accessibility state, badge semantics, alert roles, card composition, and input attribute forwarding. Browser smoke checks cover navigation and interactive examples.
+Integration tests verify native form semantics, disclosures, linked tab panels, dialogs, inert drawer content, bounded numerical values, pagination, and the original component behaviors. Another test server-renders all 68 documentation pages and checks catalog coverage. Browser validation exercises native interactions, calendar selection, responsive layouts, and the JavaScript-free colophon.
 
 `npm run build:demo` generates the minified stylesheet and a release WebAssembly site in **`docs/`**. Preview that build with [miniserve](https://github.com/svenstaro/miniserve), a Rust static file server:
 
@@ -150,9 +176,15 @@ Open **http://localhost:8000**. The preview serves the existing build; use `npm 
 
 Rust release optimization and LTO are enabled; the optional Binaryen pass is disabled to avoid a separate optimizer download.
 
-The [GitHub Actions workflow](.github/workflows/ci.yml) checks formatting, runs tests and Clippy, validates the WebAssembly target, and builds the production docs on pull requests and pushes to `main`. It also supports manual runs from the Actions tab. Pull requests upload a build artifact for inspection. Successful runs on `main` deploy that same tested artifact to [GitHub Pages](https://fuzzycloud.github.io/tailyew/).
+The [GitHub Actions workflow](.github/workflows/ci.yml) checks formatting and API-reference drift, runs tests and Clippy, validates the WebAssembly target, and builds the production docs on pull requests and pushes to `main`. It also supports manual runs from the Actions tab. Pull requests upload a build artifact for inspection. Successful runs on `main` deploy that same tested artifact to [GitHub Pages](https://fuzzycloud.github.io/tailyew/).
 
 In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The workflow uses the `github-pages` environment and GitHub's built-in token; no deployment secret is required. Relative asset paths and hash routing support the `/tailyew/` project path. Generated `docs/` files remain available for local previews, while deployment rebuilds the site from source.
+
+## Maintainers and colophon
+
+TailYew is built and maintained by [Fuzzy Cloud](https://fuzzycloud.in/) and [Kunjan Dalal](https://kunjan.in/). The [colophon](https://fuzzycloud.github.io/tailyew/colophon/) explains the project, design choices, and tools. It is a real static page with descriptive links, canonical metadata, and structured attribution, available without JavaScript. The documentation footer credits the maintainers without distracting from the component examples.
+
+The original example illustrations are included under `demo/assets/`. Upstream DaisyUI reference descriptions and the locally bundled Cally adapter are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Workspace
 
@@ -169,6 +201,6 @@ See the upstream prerequisites before using its issue-to-PR workflows; installin
 | --- | --- |
 | `daisyui/` | Reusable wrappers, shared visual enums, rendering tests |
 | `hero_icons/` | Experimental SVG icon components |
-| `demo_components/` | Interactive documentation and legacy examples |
-| `demo/` | Router, responsive docs shell, Tailwind source, Trunk configuration |
+| `demo_components/` | Catalog metadata, compile-tested examples, and documentation tests |
+| `demo/` | Responsive docs shell, original illustrations, static colophon, Tailwind and Trunk setup |
 | `docs/` | Generated production site; regenerate rather than edit |

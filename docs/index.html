@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="TailYew: typed DaisyUI components for Rust and Yew. Interactive examples, installation guide, and API reference." />
+  <meta name="description" content="68 DaisyUI component families for Rust and Yew. Live examples, typed APIs, and native browser behavior. Maintained by Fuzzy Cloud and Kunjan Dalal." />
+  <link rel="canonical" href="https://fuzzycloud.github.io/tailyew/" />
+  <meta name="author" content="Kunjan Dalal, Fuzzy Cloud" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TailYew — DaisyUI components for Rust and Yew" />
+  <meta property="og:description" content="Explore 68 DaisyUI component families with live Yew examples. Built and maintained by Fuzzy Cloud and Kunjan Dalal." />
+  <meta property="og:url" content="https://fuzzycloud.github.io/tailyew/" />
   <meta name="theme-color" content="#18634b" />
   <title>TailYew — DaisyUI for Yew</title>
 
 <script type="module">
-import init, * as bindings from './demo-d7f7bf782c1797a0.js';
+import init, * as bindings from './demo-ff062522224e1bbd.js';
 
-const wasm = await init({ module_or_path: './demo-d9874423994cdced_bg.wasm' });
+const wasm = await init({ module_or_path: './demo-e9aa78dba2d144e5_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -19,7 +25,20 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-  <link rel="stylesheet" href="./output-d9d02d94f4d73fb5.css" integrity="sha384-Y7WYV6TOtVUh1Fri3snZ6eqVN4c9DUdXKuLJYFk8Ad50R2Q1HYDJ56JJobRExcr9"/>
-<link rel="modulepreload" href="./demo-d7f7bf782c1797a0.js" crossorigin="anonymous" integrity="sha384-re2FjTYrkHwh3qJrDVibUEYOk73k4JIsOW8/jsuHIH23FxjYX9KkNJBVC075abiq"><link rel="preload" href="./demo-d9874423994cdced_bg.wasm" crossorigin="anonymous" integrity="sha384-2XXhs5/sYSbRugq38ux3FoRg/jFL91Jdzmkf9YXyNVzhCX9qnDyTUMnEtZqee+gi" as="fetch" type="application/wasm"></head>
-<body><noscript>Enable JavaScript to explore the interactive TailYew documentation.</noscript></body>
+  <link rel="stylesheet" href="./output-88999663ea73edcf.css" integrity="sha384-6jnku15RX4szF75bt0uIl8+dRuopRwNgO5EJIHFBF1KOZEDlMWZawxq0Y5wR/Y7l"/>
+  <script src="./cally-8f862ec3b733e965.js" integrity="sha384-Ba+h15pO0qS4ZvgJdnmi+P4PHJn64U92HqJmcw/MN6LuyFh7T60vFriv8Cs25UI5" type="module"></script>
+
+
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TailYew","url":"https://fuzzycloud.github.io/tailyew/","codeRepository":"https://github.com/fuzzycloud/tailyew","programmingLanguage":"Rust","runtimePlatform":"Yew / WebAssembly","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kunjan Dalal","url":"https://kunjan.in/"},"publisher":{"@type":"Organization","name":"Fuzzy Cloud","url":"https://fuzzycloud.in/"}}
+  </script>
+<link rel="modulepreload" href="./demo-ff062522224e1bbd.js" crossorigin="anonymous" integrity="sha384-P1GKfl2OASWOM+qE7IBI2F74lym7Tdqk7lQyqg+biJq+OAkaipapL2QfEPa9PoOY"><link rel="preload" href="./demo-e9aa78dba2d144e5_bg.wasm" crossorigin="anonymous" integrity="sha384-n/davaV8o5rlyCa2hjfrk4Ze+iCJ1PCJYrpUYCaPjr7I2YalrUnYBQdLmJ70QqBx" as="fetch" type="application/wasm"></head>
+<body>
+  <div id="app"><noscript>Enable JavaScript to explore the interactive TailYew documentation.</noscript></div>
+  <footer class="site-attribution" aria-label="Project attribution">
+    <p>Built with care. Maintained by <a href="https://fuzzycloud.in/">Fuzzy Cloud</a> and <a href="https://kunjan.in/">Kunjan Dalal</a>.</p>
+    <a href="./colophon/">The story behind TailYew</a>
+  </footer>
+</body>
 </html>

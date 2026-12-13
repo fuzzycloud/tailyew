@@ -10,16 +10,19 @@
     "build:demo:css": "tailwindcss -i demo/styles/tailwind.css -o demo/styles/output.css --minify",
     "build:demo:wasm": "cd demo && trunk build --release",
     "preview:demo": "miniserve docs --index index.html --interfaces 127.0.0.1 --port 8000",
+    "docs:sync-api": "node scripts/sync-api-reference.mjs",
+    "docs:check-api": "node scripts/sync-api-reference.mjs --check",
     "prepare": "husky"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5",
-    "daisyui": "^5.8.3",
+    "cally": "^0.10.1",
     "concurrently": "^10.1.0",
-    "husky": "^9.1.7"
+    "daisyui": "^5.8.3",
+    "husky": "^9.1.7",
+    "tailwindcss": "^4.3.5"
   },
   "private": true
 }

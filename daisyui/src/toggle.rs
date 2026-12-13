@@ -1,74 +1,48 @@
+//! Native toggle control with typed visual variants and forwarded events.
+use crate::{Color, Size};
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
-pub struct LabelProps {
-    pub children: Children,
+#[derive(Clone, Properties, PartialEq)]
+pub struct ToggleProps {
+    #[prop_or_default]
+    pub checked: Option<bool>,
+    #[prop_or_default]
+    pub color: Option<Color>,
+    #[prop_or_default]
+    pub size: Option<Size>,
+    #[prop_or_default]
+    pub id: Option<AttrValue>,
+    #[prop_or_default]
+    pub name: Option<AttrValue>,
+    #[prop_or(AttrValue::from("on"))]
+    pub value: AttrValue,
+    #[prop_or_default]
+    pub disabled: bool,
+    #[prop_or_default]
+    pub required: bool,
+    #[prop_or_default]
+    pub aria_label: Option<AttrValue>,
+    #[prop_or_default]
+    pub describedby: Option<AttrValue>,
     #[prop_or_default]
     pub class: Classes,
-}
-
-#[function_component(Label)]
-pub fn label(props: &LabelProps) -> Html {
-    html! {
-        <div class={classes!("label",props.class.clone())}>
-            {for props.children.iter()}
-        </div>
-    }
-}
-
-#[derive(Properties, PartialEq)]
-pub struct LabelTextProps {
-    pub children: Children,
     #[prop_or_default]
-    pub label_text_classes: &'static str,
+    pub onchange: Callback<Event>,
+    #[prop_or_default]
+    pub onblur: Callback<FocusEvent>,
+    #[prop_or_default]
+    pub node_ref: NodeRef,
 }
-
-#[function_component(LabelText)]
-pub fn label_text(props: &LabelTextProps) -> Html {
-    html! {
-        <div class={classes!("label-text",props.label_text_classes)}>
-            {for props.children.iter()}
-        </div>
-    }
-}
-
-#[derive(Properties, PartialEq)]
-pub struct ToggleProps {
-    pub children: Children,
-}
-
 #[function_component(Toggle)]
 pub fn toggle(props: &ToggleProps) -> Html {
-    html! {
-        <div class={classes!({"toggle"})}>
-            {for props.children.iter()}
-        </div>
-    }
-}
-
-#[derive(PartialEq)]
-pub enum InputTypes {
-    Checkbox,
-}
-
-impl InputTypes {
-    pub fn as_str(&self) -> &'static str {
-        match self {
-            InputTypes::Checkbox => "checkbox",
-        }
-    }
-}
-
-#[derive(Properties, PartialEq)]
-pub struct InputProps {
-    pub input_type: InputTypes,
-    #[prop_or_default]
-    pub input_classes: &'static str,
-}
-
-#[function_component(Input)]
-pub fn input(props: &InputProps) -> Html {
-    html! {
-      <input class={classes!("checkbox", props.input_classes)} r#ype={props.input_type.as_str()} />
-    }
+    crate::component::optional_checked(
+        html! {
+            <input ref={props.node_ref.clone()} type="checkbox" id={props.id.clone()} name={props.name.clone()}
+                value={props.value.clone()} checked={props.checked.unwrap_or(false)} disabled={props.disabled} required={props.required}
+                aria-label={props.aria_label.clone()} aria-describedby={props.describedby.clone()}
+                onchange={props.onchange.clone()} onblur={props.onblur.clone()}
+                class={classes!("toggle", props.color.map(Color::toggle), props.size.map(Size::toggle), props.class.clone())} />
+        },
+        props.checked,
+    )
 }

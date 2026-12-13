@@ -1,33 +1,48 @@
+//! Native radio control with typed visual variants and forwarded events.
+use crate::{Color, Size};
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Clone, Properties, PartialEq)]
 pub struct RadioProps {
-    pub children: Children,
+    #[prop_or_default]
+    pub checked: Option<bool>,
+    #[prop_or_default]
+    pub color: Option<Color>,
+    #[prop_or_default]
+    pub size: Option<Size>,
+    #[prop_or_default]
+    pub id: Option<AttrValue>,
+    #[prop_or_default]
+    pub name: Option<AttrValue>,
+    #[prop_or(AttrValue::from("on"))]
+    pub value: AttrValue,
+    #[prop_or_default]
+    pub disabled: bool,
+    #[prop_or_default]
+    pub required: bool,
+    #[prop_or_default]
+    pub aria_label: Option<AttrValue>,
+    #[prop_or_default]
+    pub describedby: Option<AttrValue>,
     #[prop_or_default]
     pub class: Classes,
+    #[prop_or_default]
+    pub onchange: Callback<Event>,
+    #[prop_or_default]
+    pub onblur: Callback<FocusEvent>,
+    #[prop_or_default]
+    pub node_ref: NodeRef,
 }
-
 #[function_component(Radio)]
 pub fn radio(props: &RadioProps) -> Html {
-    html! {
-        <label class={classes!("label",props.class.clone())}>
-        {for props.children.iter()}
-        </label>
-    }
-}
-
-#[derive(Properties, PartialEq)]
-pub struct RadioLabelProps {
-    pub children: Children,
-    #[prop_or_default]
-    pub class: Classes,
-}
-
-#[function_component(RadioLabel)]
-pub fn radio_label(props: &RadioLabelProps) -> Html {
-    html! {
-        <label class={classes!("label-text",props.class.clone())}>
-        {for props.children.iter()}
-        </label>
-    }
+    crate::component::optional_checked(
+        html! {
+            <input ref={props.node_ref.clone()} type="radio" id={props.id.clone()} name={props.name.clone()}
+                value={props.value.clone()} checked={props.checked.unwrap_or(false)} disabled={props.disabled} required={props.required}
+                aria-label={props.aria_label.clone()} aria-describedby={props.describedby.clone()}
+                onchange={props.onchange.clone()} onblur={props.onblur.clone()}
+                class={classes!("radio", props.color.map(Color::radio), props.size.map(Size::radio), props.class.clone())} />
+        },
+        props.checked,
+    )
 }

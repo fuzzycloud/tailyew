@@ -12,4 +12,4 @@ daisyui = { path = "../daisyui" }
 hero_icons = { path = "../hero_icons" }
 demo_components = {path = "../demo_components"}
 
-web-sys.workspace = true
+web-sys = { workspace = true, features = ["Window", "Document", "Element"] }

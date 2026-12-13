@@ -48,6 +48,8 @@ jobs:
         run: cargo install trunk --version 0.22.2 --locked
       - name: Install CSS dependencies
         run: npm ci
+      - name: Check component API references
+        run: npm run docs:check-api
       - name: Build production documentation
         run: npm run build:demo
       - name: Upload tested site

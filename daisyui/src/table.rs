@@ -1,17 +1,12 @@
-use yew::prelude::*;
+//! DaisyUI table composition. See the live docs for complete examples.
 
-#[derive(Properties, PartialEq)]
-pub struct TableProps {
-    pub children: Children,
-    #[prop_or_default]
-    pub class: Classes,
-}
-
-#[function_component(Table)]
-pub fn table(props: &TableProps) -> Html {
-    html! {
-        <div class={classes!("table")}>
-            {for props.children.iter()}
-        </div>
-    }
-}
+styled_component!(Table, TableProps, table, table, "table", TableVariant {
+    Zebra => "table-zebra",
+    PinRows => "table-pin-rows",
+    PinCols => "table-pin-cols",
+    ExtraSmall => "table-xs",
+    Small => "table-sm",
+    Medium => "table-md",
+    Large => "table-lg",
+    ExtraLarge => "table-xl",
+});

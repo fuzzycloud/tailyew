@@ -1,31 +1,14 @@
-use yew::prelude::*;
+//! DaisyUI indicator composition. See the live docs for complete examples.
 
-#[derive(Properties, PartialEq)]
-pub struct IndicatorProps {
-    pub children: Children,
-}
+styled_component!(Indicator, IndicatorProps, indicator, div, "indicator", IndicatorVariant {
+    Default => "",
+});
 
-#[function_component(Indicator)]
-pub fn indicator(props: &IndicatorProps) -> Html {
-    html! {
-        <div class={classes!("indicator")}>
-        {for props.children.iter()}
-        </div>
-    }
-}
-
-#[derive(Properties, PartialEq)]
-pub struct IndicatorItemProps {
-    pub children: Children,
-    #[prop_or_default]
-    pub class: Classes,
-}
-
-#[function_component(IndicatorItem)]
-pub fn indicator_item(props: &IndicatorItemProps) -> Html {
-    html! {
-        <span class={classes!("indicator-item")}>
-        {for props.children.iter()}
-        </span>
-    }
-}
+styled_component!(IndicatorItem, IndicatorItemProps, indicator_item, span, "indicator-item", IndicatorItemVariant {
+    Start => "indicator-start",
+    Center => "indicator-center",
+    End => "indicator-end",
+    Top => "indicator-top",
+    Middle => "indicator-middle",
+    Bottom => "indicator-bottom",
+});

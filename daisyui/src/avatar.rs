@@ -1,15 +1,11 @@
-use yew::prelude::*;
+//! DaisyUI avatar composition. See the live docs for complete examples.
 
-#[derive(Properties, PartialEq)]
-pub struct AvatarProps {
-    pub children: Children,
-}
+styled_component!(Avatar, AvatarProps, avatar, div, "avatar", AvatarVariant {
+    Online => "avatar-online",
+    Offline => "avatar-offline",
+    Placeholder => "avatar-placeholder",
+});
 
-#[function_component(Avatar)]
-pub fn avatar(props: &AvatarProps) -> Html {
-    html! {
-        <div class={classes!("avatar")}>
-        {for props.children.iter()}
-        </div>
-    }
-}
+styled_component!(AvatarGroup, AvatarGroupProps, avatar_group, div, "avatar-group", AvatarGroupVariant {
+    Default => "",
+});

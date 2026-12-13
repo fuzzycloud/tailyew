@@ -10,4 +10,8 @@ yew.workspace = true
 daisyui = { path = "../daisyui" }
 hero_icons = { path = "../hero_icons" }
 
-web-sys.workspace = true
+web-sys = { workspace = true, features = ["HtmlSelectElement", "HtmlTextAreaElement", "FileList"] }
+
+[dev-dependencies]
+yew = { workspace = true, features = ["ssr"] }
+tokio = { version = "1", features = ["macros", "rt"] }

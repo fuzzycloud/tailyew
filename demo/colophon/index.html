@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The story behind TailYew — Fuzzy Cloud &amp; Kunjan Dalal</title>
+  <meta name="description" content="Why TailYew exists, how its Rust and Yew component wrappers work, and the people maintaining it: Fuzzy Cloud and Kunjan Dalal." />
+  <link rel="canonical" href="https://fuzzycloud.github.io/tailyew/colophon/" />
+  <meta name="author" content="Kunjan Dalal, Fuzzy Cloud" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The story behind TailYew" />
+  <meta property="og:description" content="DaisyUI’s visual vocabulary, Rust’s types, and a project maintained by Fuzzy Cloud and Kunjan Dalal." />
+  <meta property="og:url" content="https://fuzzycloud.github.io/tailyew/colophon/" />
+  <style>
+    :root { color-scheme: light dark; --paper:#fff; --ink:#1c2621; --quiet:#526057; --line:#dce5df; --accent:#18634b; --wash:#f1f7f3; }
+    @media(prefers-color-scheme:dark) { :root { --paper:#1d2429; --ink:#edf5f0; --quiet:#b7c6bc; --line:#38463e; --accent:#8dd6b6; --wash:#26342c; } }
+    * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font-family:"Trebuchet MS","Segoe UI",sans-serif; line-height:1.8; }
+    a { color:var(--accent); text-underline-offset:4px; } a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    .top { border-bottom:1px solid var(--line); padding:22px max(24px,calc((100vw - 1050px)/2)); display:flex; justify-content:space-between; gap:24px; }
+    .brand { font-size:22px; font-weight:800; text-decoration:none; letter-spacing:-1px; }
+    main { max-width:760px; padding:64px 24px 80px; margin:auto; } h1 { font-size:clamp(38px,6vw,58px); line-height:1.1; letter-spacing:-2px; margin:0 0 24px; }
+    .intro { font-size:20px; color:var(--quiet); margin-bottom:42px; } h2 { font-size:25px; letter-spacing:-.6px; margin-top:44px; line-height:1.3; }
+    p { max-width:68ch; } .people { background:var(--wash); border-radius:14px; padding:24px 28px; margin:36px 0; } .people h2 { margin-top:0; }
+    ul { padding-left:22px; } li { margin:8px 0; } code { font-size:.9em; } footer { border-top:1px solid var(--line); padding:24px; text-align:center; font-size:14px; color:var(--quiet); }
+    @media(max-width:500px) { main { padding-top:40px; } .top { font-size:13px; align-items:center; } .people { padding:20px; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AboutPage","name":"The story behind TailYew","url":"https://fuzzycloud.github.io/tailyew/colophon/","about":{"@type":"SoftwareSourceCode","name":"TailYew","url":"https://fuzzycloud.github.io/tailyew/","codeRepository":"https://github.com/fuzzycloud/tailyew","programmingLanguage":"Rust"},"author":{"@type":"Person","name":"Kunjan Dalal","url":"https://kunjan.in/"},"publisher":{"@type":"Organization","name":"Fuzzy Cloud","url":"https://fuzzycloud.in/"}}
+  </script>
+</head>
+<body>
+  <nav class="top" aria-label="Project navigation"><a class="brand" href="../">TailYew</a><a href="../#/components">Explore the components</a></nav>
+  <main>
+    <h1>The story behind TailYew</h1>
+    <p class="intro">A Rust component library, a working notebook, and a small contribution to making interfaces easier to build.</p>
+    <p>TailYew began with a practical question: what would it feel like to use DaisyUI’s components directly from Yew, with Rust props instead of a collection of CSS strings at every call site?</p>
+    <p>The result is a set of wrappers for forms, navigation, feedback, content, and layout. This documentation is a Yew application built with the same library. The examples are compiled with the demo, so the code you read is the code behind the preview.</p>
+    <section class="people" aria-labelledby="maintainers">
+      <h2 id="maintainers">The people behind it</h2>
+      <p>TailYew is built and maintained by <a href="https://fuzzycloud.in/">Fuzzy Cloud</a> and <a href="https://kunjan.in/">Kunjan Dalal</a>.</p>
+      <p>Fuzzy Cloud is an independent software studio working across architecture, product development, and design. Kunjan is a software architect and the founder of Fuzzy Cloud. TailYew belongs to that same practice: build useful things, understand the tradeoffs, and share the work.</p>
+      <p>For the studio’s work and services, visit <a href="https://fuzzycloud.in/">Fuzzy Cloud</a>. For Kunjan’s writing, background, and other projects, visit <a href="https://kunjan.in/">kunjan.in</a>.</p>
+    </section>
+    <h2>Close to the browser</h2>
+    <p>A checkbox remains a checkbox. A select remains a select. Dialogs use the native dialog element, disclosures use details and summary, and links have real destinations. Typed APIs help with composition while leaving browser behavior intact.</p>
+    <p>Some components are visual building blocks rather than complete application features. A countdown displays a value; your application owns its clock. A toast positions a message; your application decides when it appears. The component pages explain these boundaries.</p>
+    <h2>What this site is made of</h2>
+    <ul>
+      <li><a href="https://yew.rs/">Yew</a> and Rust for component rendering and application state.</li>
+      <li><a href="https://daisyui.com/">DaisyUI</a> and <a href="https://tailwindcss.com/">Tailwind CSS</a> for component styles and layout utilities.</li>
+      <li><a href="https://wicky.nillia.ms/cally/">Cally</a> for the optional calendar adapter, bundled locally in the demo.</li>
+      <li><a href="https://trunkrs.dev/">Trunk</a> for the WebAssembly build, and GitHub Actions for checks and GitHub Pages deployment.</li>
+    </ul>
+    <p>The component coverage follows DaisyUI 5.8.3. The original SVG illustrations are included in this repository. The styles, reference descriptions, and calendar adapter are credited in the <a href="../third-party-notices.txt">third-party notices</a>. This page is static HTML, so its story and links remain available without JavaScript or WebAssembly.</p>
+    <h2>Take a look, or contribute</h2>
+    <p>Explore the <a href="../#/components">component catalog</a>, follow the <a href="../#/getting-started">installation guide</a>, or browse the <a href="https://github.com/fuzzycloud/tailyew">TailYew source on GitHub</a>. Bug reports, examples, and improvements are welcome through the repository.</p>
+  </main>
+  <footer>Built with care by <a href="https://fuzzycloud.in/">Fuzzy Cloud</a> and <a href="https://kunjan.in/">Kunjan Dalal</a>. <a href="../">Back to TailYew</a>.</footer>
+</body>
+</html>

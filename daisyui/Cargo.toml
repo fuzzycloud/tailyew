@@ -7,6 +7,9 @@ edition = "2021"
 
 [dependencies]
 yew.workspace = true
+web-sys = { workspace = true, features = ["HtmlDialogElement", "HtmlDetailsElement", "HtmlSelectElement"] }
+gloo-events = "0.2"
+js-sys = "0.3"
 
 
 [dev-dependencies]
